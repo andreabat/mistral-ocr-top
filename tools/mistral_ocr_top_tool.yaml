@@ -1,0 +1,72 @@
+
+identity:
+  author: topcs
+  name: mistral_ocr_top_tool
+  label:
+    en_US: Mistral OCR Top
+
+  description:
+    en_US: Advanced document processing powered by Mistral AI.
+  
+  icon: icon.svg
+
+description:
+  human:
+    en_US: Mistral TOP OCR is a powerful document OCR processor that extracts text and structured content from PDF documents and images while maintaining document structure and hierarchy. It preserves formatting like headers, paragraphs, lists and tables, and returns results in markdown format for easy parsing and rendering.
+  llm: Mistral TOP OCR is a powerful document OCR processor that extracts text and structured content from PDF documents and images while maintaining document structure and hierarchy. It preserves formatting like headers, paragraphs, lists and tables, and returns results in markdown format for easy parsing and rendering.
+
+parameters:
+  - form: llm
+    human_description:
+      en_US: Select the file (PDF or image) to be processed by the OCR engine.
+    label:
+      en_US: Input Document
+    name: file_path
+    required: false
+    type: file
+  - form: llm
+    human_description:
+      en_US: Alternatively, provide a public URL of the document or image to be processed (e.g., https://example.com/doc.pdf).
+    label:
+      en_US: Document URL
+    name: document_url
+    required: false
+    type: string
+  - form: llm
+    human_description:
+      en_US: Specify which pages to extract (e.g., "1,3,5-10"). Applicable only for PDF documents.
+    label:
+      en_US: Page Range
+    name: pages
+    required: false
+    type: string
+    default: "0"
+  - form: llm
+    human_description:
+      en_US: Set a limit on the number of images extracted from the document.
+    label:
+      en_US: Max Images
+    name: image_limit
+    required: false
+    type: number
+  - form: llm
+    human_description:
+      en_US: Define the minimum pixel size (width/height) for images to be extracted (default is 100px).
+    label:
+      en_US: Min Image Size
+    name: image_min_size
+    required: false
+    type: number
+    default: 100
+  - form: form
+    human_description:
+      en_US: The Mistral OCR model to use for processing.
+    label:
+      en_US: OCR Model
+    name: mistral_model
+    required: true
+    type: string
+    default: "mistral-ocr-latest"
+extra:
+  python:
+    source: tools/mistral_ocr_top_tool.py

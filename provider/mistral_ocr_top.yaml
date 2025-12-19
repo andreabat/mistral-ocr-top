@@ -1,0 +1,32 @@
+identity:
+  label:
+    en_US: "Mistral OCR Top"
+  author: topcs
+  description:
+    en_US: Mistral OCR
+  icon: icon.svg
+  name: mistral_ocr_top
+ 
+credentials_for_provider:
+  model:
+    label:
+      en_US: Model Identifier
+    placeholder:
+      en_US: mistral-ocr-latest
+    required: true
+    type: text-input
+  mistral_api_key:
+    help:
+      en_US: Get your Mistral API key from Mistral AI
+    label:
+      en_US: Mistral API key
+    placeholder:
+      en_US: Please input your Mistral API key
+    required: true
+    type: secret-input
+    url: https://console.mistral.ai/api-keys/
+extra:
+  python:
+    source: provider/mistral_ocr_top.py
+tools:
+  - tools/mistral_ocr_top_tool.yaml
