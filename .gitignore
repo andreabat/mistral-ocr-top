@@ -133,6 +133,12 @@ celerybeat.pid
 
 # Codegraph index (local tooling)
 .codegraph/
+
+# Signing private keys (local only, never commit)
+.keys/
+
+# Signed plugin artifacts (generated build output)
+*.signed.difypkg
 env/
 venv/
 ENV/
