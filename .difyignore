@@ -130,6 +130,10 @@ celerybeat.pid
 
 # Codegraph index (local tooling, not part of the plugin)
 .codegraph/
+
+# Signing keys (never ship in a plugin bundle)
+.keys/
+*.pem
 env/
 venv/
 ENV/
