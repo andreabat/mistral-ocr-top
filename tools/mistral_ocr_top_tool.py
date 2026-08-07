@@ -1,8 +1,9 @@
 import json
 from typing import Any, Generator, Optional, Literal
+from urllib.parse import urlparse
 from dify_plugin.file.file import File
 import base64
-from mistralai import Mistral
+from mistralai.client import Mistral
 from dify_plugin import Tool, ToolProvider
 from dify_plugin.entities.tool import ToolInvokeMessage
 import logging
@@ -36,6 +37,12 @@ class MistralOCRTool(Tool):
         file_input = tool_parameters.get("file_path", None)
         document_url_param = tool_parameters.get("document_url", None)
 
+        # If file_input is a string (URL), treat it as document_url instead
+        if isinstance(file_input, str) and file_input.strip():
+            if not document_url_param:
+                document_url_param = file_input.strip()
+            file_input = None
+
         if not file_input and not document_url_param:
             yield self.create_text_message("Please provide a valid file or document URL")
             return
@@ -60,16 +67,22 @@ class MistralOCRTool(Tool):
         
         image_limit = tool_parameters.get("image_limit", None)
         image_min_size = tool_parameters.get("image_min_size", None)
-        model = tool_parameters.get("mistral_model", "mistral-ocr-latest")
+        model = tool_parameters.get("mistral_model", "mistral-ocr-4-0")
+
+        extract_header = tool_parameters.get("extract_header", False)
+        extract_footer = tool_parameters.get("extract_footer", False)
+        table_format = tool_parameters.get("table_format", None)
+        confidence_scores_granularity = tool_parameters.get("confidence_scores_granularity", None)
 
         try:
             client = self._get_client()
             
             if document_url_param:
                 logger.info(f"Processing document URL: {document_url_param}")
-                # Determine type based on extension if possible
-                url_lower = document_url_param.lower()
-                if any(url_lower.endswith(ext) for ext in [".png", ".jpg", ".jpeg", ".webp", ".avif"]):
+                # Parse URL to get the path without query parameters for extension detection
+                parsed_url = urlparse(document_url_param)
+                url_path_lower = parsed_url.path.lower()
+                if any(url_path_lower.endswith(ext) for ext in [".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".bmp", ".tiff", ".tif", ".svg"]):
                     document = {
                         "type": "image_url",
                         "image_url": document_url_param
@@ -98,12 +111,21 @@ class MistralOCRTool(Tool):
                     }
 
             # Call OCR process using the SDK
+            ocr_kwargs: dict[str, Any] = {}
+            if table_format:
+                ocr_kwargs["table_format"] = table_format
+            if confidence_scores_granularity:
+                ocr_kwargs["confidence_scores_granularity"] = confidence_scores_granularity
+
             ocr_response = client.ocr.process(
                 model=model,
                 document=document,
                 pages=pages,
                 image_limit=image_limit,
-                image_min_size=image_min_size
+                image_min_size=image_min_size,
+                extract_header=bool(extract_header),
+                extract_footer=bool(extract_footer),
+                **ocr_kwargs
             )
 
             # Convert the Pydantic model response to a dictionary

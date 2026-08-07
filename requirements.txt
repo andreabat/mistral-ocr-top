@@ -1,2 +1,2 @@
-dify_plugin>=0.4.0,<0.7.0
-mistralai
+dify_plugin>=0.10.0,<0.11.0
+mistralai>=2.9.1,<3.0.0

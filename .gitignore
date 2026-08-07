@@ -130,6 +130,9 @@ celerybeat.pid
 # Environments
 .env
 .venv
+
+# Codegraph index (local tooling)
+.codegraph/
 env/
 venv/
 ENV/

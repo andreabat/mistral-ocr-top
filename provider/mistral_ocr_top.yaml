@@ -8,13 +8,6 @@ identity:
   name: mistral_ocr_top
  
 credentials_for_provider:
-  model:
-    label:
-      en_US: Model Identifier
-    placeholder:
-      en_US: mistral-ocr-latest
-    required: true
-    type: text-input
   mistral_api_key:
     help:
       en_US: Get your Mistral API key from Mistral AI

@@ -127,6 +127,9 @@ celerybeat.pid
 # Environments
 .env
 .venv
+
+# Codegraph index (local tooling, not part of the plugin)
+.codegraph/
 env/
 venv/
 ENV/

@@ -60,13 +60,64 @@ parameters:
     default: 100
   - form: form
     human_description:
+      en_US: Extract the page header into the response's `header` field and remove it from the markdown content.
+    label:
+      en_US: Extract Header
+    name: extract_header
+    required: false
+    type: boolean
+    default: false
+  - form: form
+    human_description:
+      en_US: Extract the page footer into the response's `footer` field and remove it from the markdown content.
+    label:
+      en_US: Extract Footer
+    name: extract_footer
+    required: false
+    type: boolean
+    default: false
+  - form: form
+    human_description:
+      en_US: The format used to render tables in the markdown output.
+    label:
+      en_US: Table Format
+    name: table_format
+    required: false
+    type: select
+    options:
+      - value: markdown
+        label:
+          en_US: Markdown
+      - value: html
+        label:
+          en_US: HTML
+  - form: form
+    human_description:
+      en_US: Granularity of confidence scores returned in the response.
+    label:
+      en_US: Confidence Scores Granularity
+    name: confidence_scores_granularity
+    required: false
+    type: select
+    options:
+      - value: word
+        label:
+          en_US: Word
+      - value: page
+        label:
+          en_US: Page
+      - value: block
+        label:
+          en_US: Block
+  - form: form
+    human_description:
       en_US: The Mistral OCR model to use for processing.
     label:
       en_US: OCR Model
     name: mistral_model
     required: true
     type: string
-    default: "mistral-ocr-latest"
+    default: "mistral-ocr-4-0"
 extra:
   python:
     source: tools/mistral_ocr_top_tool.py
