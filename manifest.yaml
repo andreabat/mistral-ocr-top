@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: topcs
 name: mistral-ocr-top
@@ -25,7 +25,7 @@ plugins:
   tools:
     - provider/mistral_ocr_top.yaml
 meta:
-  version: 0.1.0
+  version: 0.1.1
   arch:
     - amd64
     - arm64

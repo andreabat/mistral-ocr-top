@@ -64,6 +64,11 @@ class MistralOCRTool(Tool):
                 pass
         elif isinstance(pages_param, (int, float)):
             pages = [int(pages_param)]
+
+        # A page spec that is missing, empty, or resolves to only page 0
+        # means "no pages specified" -> process all pages.
+        if pages and all(p == 0 for p in pages):
+            pages = None
         
         image_limit = tool_parameters.get("image_limit", None)
         image_min_size = tool_parameters.get("image_min_size", None)
